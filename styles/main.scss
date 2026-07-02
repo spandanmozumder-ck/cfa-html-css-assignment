@@ -1,0 +1,834 @@
+@use 'variables' as *;
+
+.header {
+  background: $color-primary;
+  padding: $spacing-lg 0;
+  box-shadow: $shadow-md;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  @include respond-to(mobile) {
+    padding: $spacing-md 0;
+  }
+
+  @include respond-to(small-mobile) {
+    padding: $spacing-sm 0;
+  }
+
+  &-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+    display: grid;
+    grid-template-columns: 250px 1fr 250px;
+    gap: $spacing-xl;
+    align-items: center;
+
+    @include respond-to(tablet) {
+      grid-template-columns: 200px 1fr 90px;
+      gap: $spacing-md;
+      padding: 0 $spacing-md;
+    }
+
+    @include respond-to(mobile) {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "logo actions"
+        "search search";
+      gap: $spacing-md;
+    }
+
+    @include respond-to(small-mobile) {
+      gap: $spacing-sm;
+      padding: 0 $spacing-sm;
+    }
+  }
+
+  &-actions {
+    display: flex;
+    gap: $spacing-lg;
+    align-items: center;
+    justify-content: flex-end;
+
+    @include respond-to(tablet) {
+      gap: $spacing-xs;
+    }
+
+    @include respond-to(mobile) {
+      grid-area: actions;
+      gap: $spacing-sm;
+    }
+  }
+}
+
+.logo {
+  @include respond-to(mobile) {
+    grid-area: logo;
+  }
+
+  &-text {
+    font-size: $font-size-xl;
+    font-weight: 700;
+    color: $color-accent;
+    border: 2px solid $color-accent;
+    padding: $spacing-sm $spacing-md;
+    border-radius: $radius-md;
+    text-align: left;
+    letter-spacing: 0.5px;
+    display: inline-block;
+
+    @include respond-to(tablet) {
+      font-size: $font-size-lg;
+      padding: $spacing-xs $spacing-sm;
+    }
+
+    @include respond-to(mobile) {
+      font-size: $font-size-base;
+      padding: $spacing-xs $spacing-sm;
+    }
+
+    @include respond-to(small-mobile) {
+      font-size: $font-size-sm;
+      padding: 4px $spacing-xs;
+    }
+  }
+}
+
+.search {
+  &-container {
+    display: flex;
+    border-radius: $radius-md;
+    padding: 0;
+    overflow: hidden;
+    width: 100%;
+
+    @include respond-to(mobile) {
+      grid-area: search;
+    }
+  }
+
+  &-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: $spacing-md $spacing-lg;
+    border-top-left-radius: $radius-md;
+    border-bottom-left-radius: $radius-md;
+    font-size: $font-size-base;
+    color: white;
+    outline: none;
+    transition: $transition-normal;
+    background-color: rgba($color-background, 0.2);
+    backdrop-filter: blur(10px);
+    min-width: 0;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba($color-accent, 0.3);
+    }
+
+    @include respond-to(tablet) {
+      padding: $spacing-sm $spacing-md;
+      font-size: $font-size-sm;
+    }
+
+    @include respond-to(small-mobile) {
+      padding: $spacing-xs $spacing-sm;
+      font-size: 13px;
+    }
+  }
+
+  &-btn {
+    background-color: $color-accent;
+    border: none;
+    color: $color-text-heading;
+    font-weight: 800;
+    padding: $spacing-md $spacing-lg;
+    border-top-right-radius: $radius-md;
+    border-bottom-right-radius: $radius-md;
+    cursor: pointer;
+    font-size: $font-size-lg;
+    transition: $transition-normal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background-color: #FFD700;
+    }
+
+    @include respond-to(tablet) {
+      padding: $spacing-sm $spacing-md;
+      font-size: $font-size-base;
+    }
+
+    @include respond-to(small-mobile) {
+      padding: $spacing-xs $spacing-md;
+      font-size: $font-size-sm;
+    }
+  }
+}
+
+.cart,
+.user {
+  &-btn {
+    background: none;
+    border: none;
+    color: $color-background;
+    cursor: pointer;
+    font-size: $font-size-lg;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    transition: $transition-normal;
+    padding: $spacing-md;
+    border-radius: $radius-md;
+    white-space: nowrap;
+
+    &:hover {
+      background-color: rgba($color-background, 0.1);
+    }
+
+    @include respond-to(tablet) {
+      padding: $spacing-xs;
+      font-size: 20px;
+      gap: 0;
+    }
+  }
+}
+
+.cart {
+  &-btn {
+    position: relative;
+  }
+
+  &-name {
+    font-weight: 800;
+    font-size: $font-size-sm;
+
+    @include respond-to(tablet) {
+      display: none;
+    }
+  }
+
+  &-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background-color: $color-destructive;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    border: 2px solid $color-primary;
+
+    @include respond-to(tablet) {
+      top: -4px;
+      right: -8px;
+    }
+  }
+}
+
+.user {
+  &-btn {
+    position: relative;
+    background-color: transparent;
+  }
+
+  &-name {
+    font-weight: 700;
+    font-size: $font-size-sm;
+
+    @include respond-to(tablet) {
+      display: none;
+    }
+  }
+
+  .fa-chevron-down {
+    @include respond-to(tablet) {
+      display: none;
+    }
+  }
+}
+
+.main-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: $spacing-3xl $spacing-lg;
+
+  @include respond-to(tablet) {
+    padding: $spacing-2xl $spacing-md;
+  }
+
+  @include respond-to(mobile) {
+    padding: $spacing-lg $spacing-md;
+  }
+
+  @include respond-to(small-mobile) {
+    padding: $spacing-xl $spacing-sm;
+  }
+}
+
+.product {
+  &-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-xl;
+    border-radius: $radius-lg;
+
+    @include respond-to(tablet) {
+      grid-template-columns: 1fr;
+      gap: $spacing-2xl;
+      padding: $spacing-xl;
+    }
+
+    @include respond-to(mobile) {
+      padding: $spacing-lg $spacing-md;
+      gap: $spacing-xl;
+    }
+
+    @include respond-to(small-mobile) {
+      padding: $spacing-md;
+      gap: $spacing-lg;
+    }
+  }
+
+  &-image-section {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+    background-color: $color-card;
+    border-radius: $radius-lg;
+    height: fit-content;
+  }
+
+  &-image-wrapper {
+    background-color: $color-card;
+    border-radius: $radius-lg;
+    padding: $spacing-xl;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+
+    @include respond-to(tablet) {
+      min-height: 400px;
+      padding: $spacing-lg;
+    }
+
+    @include respond-to(mobile) {
+      min-height: 300px;
+      padding: $spacing-lg;
+    }
+
+    @include respond-to(small-mobile) {
+      min-height: 250px;
+      padding: $spacing-md;
+    }
+  }
+
+  &-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: $radius-md;
+  }
+
+  &-details-section {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+    background-color: $color-card;
+    border-radius: $radius-lg;
+    padding: $spacing-3xl;
+
+    @include respond-to(tablet) {
+      padding: $spacing-2xl;
+    }
+
+    @include respond-to(mobile) {
+      padding: $spacing-lg;
+    }
+
+    @include respond-to(small-mobile) {
+      padding: $spacing-md;
+    }
+  }
+
+  &-title {
+    font-size: $font-size-3xl;
+    font-weight: 800;
+    color: $color-text-heading;
+    line-height: 1.2;
+    margin-bottom: $spacing-sm;
+
+    @include respond-to(tablet) {
+      font-size: $font-size-2xl;
+    }
+
+    @include respond-to(mobile) {
+      font-size: $font-size-xl;
+    }
+
+    @include respond-to(small-mobile) {
+      font-size: $font-size-lg;
+    }
+  }
+
+  &-description {
+    font-size: $font-size-sm;
+    color: $color-text-paragraph;
+    line-height: 1.6;
+
+    @include respond-to(small-mobile) {
+      font-size: $font-size-xs;
+    }
+  }
+}
+
+.rating {
+  &-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: fit-content;
+    background-color: $color-rating-card;
+    padding: $spacing-md;
+    border-radius: $radius-md;
+    margin-top: $spacing-md;
+
+    @include respond-to(tablet) {
+      padding: $spacing-sm;
+    }
+
+    @include respond-to(small-mobile) {
+      flex-wrap: wrap;
+      gap: $spacing-sm;
+      padding: $spacing-sm;
+    }
+
+    &-wrapper {
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+    }
+  }
+
+  &-value {
+    font-size: $font-size-lg;
+    font-weight: 800;
+    color: $color-text-heading;
+
+    @include respond-to(tablet) {
+      font-size: $font-size-base;
+    }
+
+    @include respond-to(small-mobile) {
+      font-size: $font-size-sm;
+    }
+  }
+
+  &-meta {
+    font-size: $font-size-sm;
+    color: $color-text-paragraph;
+
+    @include respond-to(tablet) {
+      font-size: $font-size-xs;
+    }
+
+    @include respond-to(small-mobile) {
+      font-size: 10px;
+    }
+  }
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+  color: $color-star;
+  font-size: $font-size-lg;
+
+  @include respond-to(tablet) {
+    font-size: $font-size-base;
+  }
+
+  @include respond-to(small-mobile) {
+    font-size: $font-size-sm;
+  }
+}
+
+.price {
+  &-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: $spacing-sm 0;
+
+    @include respond-to(mobile) {
+      flex-wrap: wrap;
+      gap: $spacing-md;
+    }
+  }
+}
+
+.original-price {
+  font-size: $font-size-lg;
+  color: $color-text-paragraph;
+  text-decoration: line-through;
+  font-weight: 700;
+
+  @include respond-to(tablet) {
+    font-size: $font-size-base;
+  }
+
+  @include respond-to(small-mobile) {
+    font-size: $font-size-sm;
+  }
+}
+
+.current-price {
+  font-size: $font-size-3xl;
+  font-weight: 800;
+  color: $color-text-heading;
+
+  @include respond-to(tablet) {
+    font-size: $font-size-2xl;
+  }
+
+  @include respond-to(mobile) {
+    font-size: $font-size-2xl;
+  }
+
+  @include respond-to(small-mobile) {
+    font-size: $font-size-xl;
+  }
+}
+
+.discount-percent {
+  color: $color-primary;
+  font-size: $font-size-xl;
+  font-weight: 700;
+
+  @include respond-to(tablet) {
+    font-size: $font-size-lg;
+  }
+
+  @include respond-to(small-mobile) {
+    font-size: $font-size-base;
+  }
+}
+
+.offer {
+  &-badge {
+    display: inline-block;
+    background-color: $color-primary;
+    color: white;
+    padding: $spacing-sm $spacing-lg;
+    border-radius: $radius-lg;
+    font-size: $font-size-xs;
+    font-weight: 800;
+    letter-spacing: 1px;
+    width: fit-content;
+    margin-top: $spacing-md;
+
+    @include respond-to(tablet) {
+      padding: $spacing-xs $spacing-md;
+      font-size: 10px;
+    }
+
+    @include respond-to(small-mobile) {
+      padding: $spacing-xs $spacing-sm;
+      font-size: 9px;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  &s-container {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+
+    @include respond-to(tablet) {
+      gap: $spacing-xs;
+    }
+  }
+
+  &-item {
+    display: flex;
+    gap: $spacing-md;
+    transition: $transition-normal;
+    align-items: flex-start;
+    padding: $spacing-xs;
+
+    @include respond-to(tablet) {
+      gap: $spacing-sm;
+      padding: $spacing-xs;
+    }
+
+    @include respond-to(mobile) {
+      gap: $spacing-sm;
+      padding: $spacing-xs;
+    }
+
+    @include respond-to(small-mobile) {
+      flex-direction: row;
+      gap: $spacing-xs;
+      padding: 2px;
+    }
+  }
+
+  &-icon {
+    color: $color-success;
+    font-size: $font-size-lg;
+    flex-shrink: 0;
+    margin-top: 2px;
+
+    @include respond-to(tablet) {
+      font-size: $font-size-base;
+    }
+
+    @include respond-to(small-mobile) {
+      font-size: $font-size-sm;
+      margin-top: 1px;
+    }
+  }
+
+  &-text {
+    color: $color-text-paragraph;
+    font-weight: 500;
+  }
+
+  &-span {
+    color: $color-text-paragraph;
+    font-weight: 700;
+    padding-right: $spacing-sm;
+
+    @include respond-to(small-mobile) {
+      padding-right: $spacing-xs;
+    }
+  }
+
+  &-title {
+    font-size: $font-size-sm;
+    font-weight: 800;
+    color: $color-text-heading;
+    margin-bottom: 2px;
+
+    @include respond-to(tablet) {
+      font-size: $font-size-xs;
+    }
+
+    @include respond-to(small-mobile) {
+      font-size: 11px;
+      margin-bottom: 1px;
+    }
+  }
+
+  &-description {
+    font-size: $font-size-xs;
+    color: $color-text-paragraph;
+    line-height: 1.5;
+
+    @include respond-to(tablet) {
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    @include respond-to(mobile) {
+      font-size: 11px;
+    }
+
+    @include respond-to(small-mobile) {
+      font-size: 10px;
+      line-height: 1.3;
+    }
+  }
+}
+
+.t-and-c {
+  color: $color-primary;
+  text-decoration: none;
+  font-weight: 600;
+  transition: $transition-fast;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+  margin-top: $spacing-md;
+
+  @include respond-to(tablet) {
+    flex-direction: column;
+    gap: $spacing-lg;
+  }
+
+  @include respond-to(mobile) {
+    gap: $spacing-md;
+  }
+
+  @include respond-to(small-mobile) {
+    gap: $spacing-sm;
+  }
+}
+
+.btn {
+  flex: 1;
+  padding: $spacing-lg;
+  border: 2px solid;
+  border-radius: $radius-md;
+  font-size: $font-size-lg;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition-normal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-md;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  @include respond-to(tablet) {
+    padding: $spacing-lg;
+    font-size: $font-size-base;
+    gap: $spacing-sm;
+  }
+
+  @include respond-to(mobile) {
+    padding: $spacing-lg $spacing-md;
+    font-size: $font-size-base;
+    gap: $spacing-sm;
+  }
+
+  @include respond-to(small-mobile) {
+    padding: $spacing-md;
+    font-size: $font-size-sm;
+    gap: $spacing-xs;
+    letter-spacing: 0px;
+  }
+
+  &-add-to-cart {
+    background-color: $color-background;
+    color: $color-primary;
+    border-color: $color-primary;
+
+    &:hover {
+      box-shadow: $shadow-md;
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  &-buy-now {
+    background-color: $color-primary;
+    color: white;
+    border-color: $color-primary;
+
+    &:hover {
+      box-shadow: $shadow-lg;
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+.about {
+  &-section {
+    margin-top: $spacing-md;
+
+    @include respond-to(tablet) {
+      margin-top: $spacing-lg;
+    }
+
+    @include respond-to(small-mobile) {
+      margin-top: $spacing-xl;
+      padding-top: $spacing-xl;
+    }
+  }
+
+  &-title {
+    font-size: $font-size-2xl;
+    font-weight: 800;
+    color: $color-text-heading;
+    margin-bottom: $spacing-lg;
+
+    @include respond-to(tablet) {
+      font-size: $font-size-xl;
+      margin-bottom: $spacing-md;
+    }
+
+    @include respond-to(small-mobile) {
+      font-size: $font-size-lg;
+      margin-bottom: $spacing-md;
+    }
+  }
+}
+
+.feature {
+  &s-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+
+    @include respond-to(tablet) {
+      gap: $spacing-md;
+    }
+
+    @include respond-to(small-mobile) {
+      gap: $spacing-md;
+    }
+  }
+
+  &-item {
+    font-size: $font-size-sm;
+    color: $color-text-paragraph;
+    font-weight: 500;
+    line-height: 1.8;
+    padding-left: $spacing-md;
+    position: relative;
+
+    &::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: $color-primary;
+      font-weight: 700;
+    }
+
+    @include respond-to(tablet) {
+      font-size: $font-size-sm;
+      line-height: 1.6;
+      padding-left: $spacing-md;
+    }
+
+    @include respond-to(mobile) {
+      font-size: 13px;
+      line-height: 1.6;
+      padding-left: $spacing-sm;
+    }
+
+    @include respond-to(small-mobile) {
+      font-size: 12px;
+      line-height: 1.5;
+      padding-left: $spacing-sm;
+    }
+  }
+}

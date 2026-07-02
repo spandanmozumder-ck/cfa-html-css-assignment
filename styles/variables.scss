@@ -1,0 +1,94 @@
+// Breakpoints
+$bp-tablet: 1024px;
+$bp-mobile: 768px;
+$bp-small-mobile: 480px;
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint==tablet {
+    @media (max-width: #{$bp-tablet}) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint==mobile {
+    @media (max-width: #{$bp-mobile}) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint==small-mobile {
+    @media (max-width: #{$bp-small-mobile}) {
+      @content;
+    }
+  }
+}
+
+// Colors
+$color-primary: #0544b6;
+$color-accent: #ffd33d;
+$color-text-heading: #2b2b2b;
+$color-text-paragraph:#3f3e3e;
+$color-background: #f4f4f4;
+$color-card: #ffffff;
+$color-star: #ffac1e;
+$color-destructive: #d11618;
+$color-rating-card: #fafafa;
+$color-success: #5dbc91;
+// Typography
+$font-primary: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+$font-size-base: 16px;
+$font-size-sm: 14px;
+$font-size-xs: 12px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+$font-size-2xl: 24px;
+$font-size-3xl: 28px;
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 12px;
+$spacing-lg: 16px;
+$spacing-xl: 24px;
+$spacing-2xl: 32px;
+$spacing-3xl: 48px;
+
+// Border Radius
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+
+// Shadows
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+
+// Transitions
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s ease;
+
+// Default
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-primary;
+  font-size: $font-size-base;
+  color: $color-text-paragraph;
+  background-color: $color-background;
+  line-height: 1.6;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @include respond-to(small-mobile) {
+    font-size: $font-size-sm;
+  }
+}
