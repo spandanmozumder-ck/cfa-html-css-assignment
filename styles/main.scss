@@ -1,5 +1,6 @@
 @use 'variables' as *;
 
+// Top Navbar Styles
 .header {
   background: $color-primary;
   padding: $spacing-lg 0;
@@ -26,7 +27,7 @@
     align-items: center;
 
     @include respond-to(tablet) {
-      grid-template-columns: 200px 1fr 90px;
+      grid-template-columns: 200px 1fr 100px;
       gap: $spacing-md;
       padding: 0 $spacing-md;
     }
@@ -260,6 +261,7 @@
   }
 }
 
+// Main Content Styles
 .main-content {
   max-width: 1400px;
   margin: 0 auto;
@@ -728,10 +730,6 @@
     &:hover {
       box-shadow: $shadow-md;
     }
-
-    &:active {
-      transform: translateY(0);
-    }
   }
 
   &-buy-now {
@@ -743,9 +741,6 @@
       box-shadow: $shadow-lg;
     }
 
-    &:active {
-      transform: translateY(0);
-    }
   }
 }
 
